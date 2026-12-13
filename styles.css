@@ -1,0 +1,2642 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap');
+
+*{
+    box-sizing: border-box;
+    padding: 0;
+     margin: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+
+ background: linear-gradient(
+  to top,
+  #f5bd68 0%,
+  #ed8738 45%,
+  #181717 70%,
+  #1f1e1e 100%
+);
+ font-family: "Cormorant Garamond", serif;
+}
+
+
+li{
+    list-style: none;
+}
+
+.container-pizza{
+    width: 90%;
+    display: flex;
+ 
+    align-items: center;
+    margin-left: 1.5rem;
+}
+
+.container-pizza h2 {
+    color: #fff4e8;
+    font-size: 45px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    font-family: 'Bree Serif', serif;
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, .4),
+        0 0 12px rgba(255, 180, 80, .8);
+}
+
+.container-pizza h2::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    inset: -20px -30px;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 220, 100, .95) 0%,
+        rgba(255, 110, 20, .85) 25%,
+        rgba(230, 45, 10, .65) 50%,
+        rgba(180, 20, 0, .3) 70%,
+        transparent 100%
+    );
+
+    filter: blur(18px);
+    border-radius: 50%;
+
+    animation: fuegoLogo 3s ease-in-out infinite alternate;
+}
+
+@keyframes fuegoLogo {
+    0% {
+        transform: scale(0.9);
+        filter: blur(18px);
+        opacity: .8;
+    }
+
+    100% {
+        transform: scale(1.2);
+        filter: blur(28px);
+        opacity: 1;
+    }
+}
+
+
+
+.img-header-pizza {
+    width: 100px;
+    animation: girarPizza 5s linear infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes girarPizza {
+    from {
+        transform: perspective(600px) rotateY(0deg);
+    }
+    to {
+        transform: perspective(600px) rotateY(360deg);
+    }
+}
+
+.ul{
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 3rem;
+    margin-top: 1.5rem;
+    position: fixed;
+    top: 70px;
+    z-index: 999999999999999999;
+}
+
+.ul a {
+    position: relative;
+    text-decoration: none;
+    color: #ffffff;
+    letter-spacing: .8px;
+    font-size: 17px;
+    font-weight: 600;
+    z-index: 1;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ff9a35,
+        0 0 22px #ff5a20;
+}
+
+/* botón hamburguesa: solo se muestra en móvil (ver media query ≤768px) */
+.hamburguesa {
+    display: none;
+}
+
+.ul a::before {
+    content: "";
+    position: absolute;
+    inset: -12px -20px;
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 190, 70, .65),
+        rgba(255, 90, 20, .35),
+        transparent 75%
+    );
+
+    filter: blur(18px);
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+.hero-section{
+    padding: 2rem 0;
+    position: relative;   /* ancla .container-info-header al hero */
+}
+
+
+.hero-section figure {
+    width: 100%;
+    position: relative;
+   
+}
+
+.hero-section figure::before {
+    content: "";
+    width: 100%;
+    position: absolute;
+    inset: 0;
+background: linear-gradient(
+    to left,
+    rgba(118, 41, 30, 0.25) 0%,
+    rgba(168, 59, 36, 0.15) 25%,
+    rgba(214, 92, 46, 0.5) 50%,
+    rgba(237, 152, 75, 0.25) 75%,
+    rgba(246, 199, 126, 0.1) 100%
+);
+   
+}
+
+.container-info-header{
+    position: absolute;
+   inset: 0;
+   display: flex;
+    flex-direction: column; 
+
+    justify-content: end;
+    align-items: start;
+    gap: 2rem;
+    color:aliceblue;
+    padding-left: 3rem;
+    margin-bottom: 3rem;
+}
+
+.container-info-header h1 {
+    color: #fff4e8;
+    font-size: 42px;
+    text-shadow:
+        2px 3px 5px rgba(0, 0, 0, .8),
+        0 0 15px rgba(255, 120, 35, .4);
+} 
+
+
+
+
+
+
+
+.container-info-header p {
+    width: 50%;
+    line-height: 1.9;
+    font-size: 17px;
+    color: #fff8ef;
+
+    background: rgba(20, 10, 5, 0.48);
+
+    padding: 22px 25px;
+    border-left: 4px solid #ed8738;
+    border-radius: 5px;
+
+    backdrop-filter: blur(5px);
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .8);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+}
+
+.container-info-header button {
+    background: linear-gradient(
+        135deg,
+        #e96b32,
+        #c94a24,
+        #a83220
+    );
+
+    color: #fff8ef;
+    padding: 14px 85px;
+
+    border: 1px solid rgba(255, 220, 180, .6);
+    border-radius: 8px;
+
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, .3),
+        0 0 18px rgba(233, 107, 50, .3);
+
+    transition: all .35s ease;
+}
+
+.container-info-header button:hover {
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        135deg,
+        #ff914d,
+        #e85b2a
+    );
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .35),
+        0 0 25px rgba(255, 110, 35, .6);
+}
+
+.container-info-header button:active {
+    transform: scale(.96);
+}
+
+.hero-section figure img{
+    width: 100%;
+    height: 80vh;
+    object-fit: cover;
+
+}
+
+
+
+.slider-btn {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  background: #faf9f8;
+  color: rgb(20, 20, 20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.slider-btn:hover {
+  background: #d98b42;
+  border-color: #d98b42;
+  transform: scale(1.1);
+}
+
+.menu{
+    width: 100%;
+    color: aliceblue;
+    position: relative;
+}
+
+.menu figure ,.menu-bebidas figure{
+    display: flex;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  width: 100%;
+  gap: 15px;
+
+}
+
+.menu img ,.menu-bebidas img{
+    width: 300px;
+    height: 320px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 2px;
+    
+    transition: transform 0.5s ease; /* esto hace el efecto smooth */
+
+}
+
+.nuestro-menu{
+    font-size: 35px;
+     position: relative;
+    text-decoration: none;
+    color: #ffffff;
+    letter-spacing: .8px;
+    font-weight: 600;
+    z-index: 1;
+
+    text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ff9a35,
+        0 0 22px #ff5a20;
+}
+
+
+.container-menu ,.container-menu-bebidas{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-top: 48px;
+}
+
+
+.menu-p{
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.3;
+   
+}
+
+.video-menu{
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 50vh;
+    object-fit: cover;   
+   margin-top: 2rem;
+}
+
+.contenedor-menu-info{
+padding: 1rem 0;
+ width: 90%;
+ margin: 0 auto;
+
+}
+
+.eleji-tu-comida{
+    padding: 1rem;
+    font-size: 40px;
+    font-weight: bolder;
+    color: #9b0109 !important;
+
+    letter-spacing: 1px;
+    text-shadow: 2px 3px 0 rgba(255, 255, 255, 0.3);
+
+    animation: entra-titulo 0.9s ease both;
+}
+
+@keyframes entra-titulo {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        letter-spacing: 8px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 1px;
+    }
+}
+.contenedor-menu-info h2{
+    margin-bottom: 1.5rem;
+}
+
+.container-info-comida, .container-info-bebidas{
+    /* estado cerrado */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -48%) scale(0.96);
+    transition: opacity 0.35s ease,
+                transform 0.35s ease,
+                visibility 0.35s;
+
+    /* posición y tamaño */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 80vh;
+    box-sizing: border-box;
+    padding-bottom: 1.5rem;
+
+    /* scroll */
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+
+    /* aspecto */
+    background-color: rgba(24, 23, 23, 0.85);
+    color: antiquewhite;
+    border: none;
+
+    /* layout */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* estado abierto */
+.container-info-comida.activo, .container-info-bebidas.activo {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.btn-cerrar {
+    position: sticky;
+    top: 10px;
+    align-self: flex-end;
+    margin-right: 15px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* cada pizza que se agrega */
+.overlay-flex-ventas {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    flex-shrink: 0;            /* evita que el flex las aplaste al agregar varias */
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}
+
+.item-nuevo {
+    animation: entrada-item 0.5s ease both;
+}
+
+@keyframes entrada-item {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.overlay-flex-ventas figure {
+    margin: 0;
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.overlay-flex-ventas img {
+    display: block;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.overlay-centrado {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.overlay-centrado button{
+       background: linear-gradient(
+        135deg,
+        #e96b32,
+        #c94a24,
+        #a83220
+    );
+
+    color: #fff8ef;
+    padding: 10px 85px;
+
+    border: 1px solid rgba(255, 220, 180, .6);
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, .3),
+        0 0 18px rgba(233, 107, 50, .3);
+
+    transition: all .35s ease;
+
+}
+
+.overlay-centrado button:hover{
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        135deg,
+        #ff914d,
+        #e85b2a
+    );
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .35),
+        0 0 25px rgba(255, 110, 35, .6);
+
+}
+
+.overlay-centrado button:active{
+      transform: scale(.96);
+
+}
+
+.overlay-p{
+    line-height: 1.5;
+    letter-spacing: .6px;
+}
+
+.overlay-h2{
+    color: #e85b2a;
+    font-size: 30px;
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, .35),
+        0 0 25px rgba(255, 110, 35, .6);
+
+}
+
+
+.overlay-flex-ventas.resaltado {
+    animation: resaltar 0.8s ease;
+}
+
+@keyframes resaltar {
+    0%, 100% { background-color: transparent; }
+    50%      { background-color: rgba(217, 139, 66, 0.25); }
+}
+
+/* necesario para ubicar la X dentro de cada tarjeta */
+.overlay-flex-ventas {
+    position: relative;
+}
+
+.btn-quitar {
+    position: absolute;
+    top: 0;
+    right: 1.5rem;
+    z-index: 5;
+
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+
+    opacity: 0.7;
+    transition: opacity 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.btn-quitar:hover {
+    opacity: 1;
+    background: #c94a24;
+    transform: scale(1.1);
+}
+
+.btn-quitar svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* efecto de opacidad al quitar la pizza */
+.overlay-flex-ventas.saliendo {
+    animation: salida-item 0.4s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes salida-item {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+
+/* ===== SECCIÓN BEBIDAS ===== */
+
+.menu-bebidas {
+    width: 100%;
+    color: aliceblue;
+    position: relative;
+    padding: 1rem 0;
+}
+
+/* título "bebidas" (mismo estilo que el título de comidas) */
+.menu-bebidas h2 {
+    padding: 1rem;
+    font-size: 40px;
+    font-weight: bolder;
+    color: #9b0109;
+    letter-spacing: 1px;
+    text-transform: capitalize;
+    text-shadow: 2px 3px 0 rgba(255, 255, 255, 0.3);
+
+    animation: entra-titulo 0.9s ease both;
+}
+
+/* contenedor del slider: flechas + imágenes */
+.container-menu-bebidas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-top: 48px;
+}
+
+/* tira de imágenes (el overflow oculto es lo que hace funcionar el slider) */
+.menu-bebidas figure {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    width: 100%;
+    gap: 15px;
+}
+
+/* cada imagen de bebida */
+.menu-bebidas img {
+    width: 300px;
+    height: 320px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 2px;
+
+    transition: transform 0.5s ease; /* movimiento suave del slider */
+}
+
+/* flechas del slider de bebidas (si querés darles estilo propio) */
+.menu-bebidas .slider-btn {
+    flex-shrink: 0; /* evita que las flechas se achiquen */
+}
+
+/* mantiene el tamaño de las imágenes dentro del popup de bebidas */
+.container-info-bebidas .overlay-flex-ventas figure {
+    margin: 0;
+    width: 300px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.container-info-bebidas .overlay-flex-ventas img {
+    display: block;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+/* =====================================================
+   IMÁGENES PREMIUM: borde de fuego + brillo + luz barrida
+   ===================================================== */
+
+/* variable animable para girar el borde degradado */
+@property --angulo {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* la tira deja aire arriba y abajo para que el resplandor no se corte */
+.container-menu figure,
+.container-menu-bebidas figure {
+    position: relative;
+    padding: 36px 0;
+}
+
+/* cada imagen */
+.container-menu figure img,
+.container-menu-bebidas figure img {
+    box-sizing: border-box;
+    width: 300px;
+    height: 330px;
+    object-fit: cover;
+    cursor: pointer;
+
+    /* borde degradado giratorio (color fuego) */
+    border: 3px solid transparent;
+    border-radius: 16px;
+    background: conic-gradient(
+        from var(--angulo),
+        #ffb703, #ff3d00, #9b0109, #ff3d00, #ffb703
+    ) border-box;
+
+    /* acabado fotográfico */
+    filter: saturate(1.12) contrast(1.06);
+
+    transition: transform 0.5s ease,
+                scale 0.4s ease,
+                filter 0.4s ease;
+
+    /* 1) borde que gira  2) resplandor que late  (infinitas) */
+    animation: giro-borde 4s linear infinite,
+               pulso-brillo 3s ease-in-out infinite;
+}
+
+/* cada imagen late en momentos distintos: efecto "ola" */
+.container-menu figure img:nth-child(3n+2),
+.container-menu-bebidas figure img:nth-child(3n+2) {
+    animation-delay: 0s, -1s;
+}
+.container-menu figure img:nth-child(3n),
+.container-menu-bebidas figure img:nth-child(3n) {
+    animation-delay: 0s, -2s;
+}
+
+/* al pasar el mouse: se eleva y brilla más */
+.container-menu figure img:hover,
+.container-menu-bebidas figure img:hover {
+   
+    filter: saturate(1.25) contrast(1.1) brightness(1.12);
+    z-index: 3;
+   transition: all 0.15s ease-in-out;
+}
+
+/* luz diagonal que cruza todo el slider una y otra vez */
+.container-menu figure::after,
+.container-menu-bebidas figure::after {
+    content: "";
+    position: absolute;
+    inset: 36px 0;            /* igual al padding de la tira */
+    z-index: 2;
+    pointer-events: none;     /* los clics siguen llegando a las imágenes */
+    border-radius: 16px;
+
+    background: linear-gradient(
+        105deg,
+        transparent 42%,
+        rgba(255, 255, 255, 0.10) 47%,
+        rgba(255, 244, 214, 0.55) 50%,
+        rgba(255, 255, 255, 0.10) 53%,
+        transparent 58%
+    );
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    mix-blend-mode: soft-light;
+
+    animation: barrido-luz 4.5s ease-in-out infinite;
+}
+
+@keyframes giro-borde {
+    to { --angulo: 360deg; }
+}
+
+@keyframes pulso-brillo {
+    0%, 100% {
+        box-shadow:
+            0 8px 22px rgba(0, 0, 0, 0.45),
+            0 0 14px rgba(255, 140, 40, 0.35);
+    }
+    50% {
+        box-shadow:
+            0 12px 30px rgba(0, 0, 0, 0.5),
+            0 0 32px rgba(255, 120, 30, 0.8),
+            0 0 64px rgba(255, 61, 0, 0.4);
+    }
+}
+
+@keyframes barrido-luz {
+    0%   { background-position: 150% 0; }
+    60%  { background-position: -50% 0; }
+    100% { background-position: -50% 0; }  /* pausa antes de repetir */
+}
+
+
+
+
+.sobre-nosotros{
+    padding: 4rem 0 0;
+    color: aliceblue;
+}
+
+/* ---------- TÍTULO ---------- */
+.sobre-nosotros h2{
+    font-family: "Anton", sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #2b0f02;
+    margin: 0 0 2.5rem;
+}
+
+
+/* rayita de fuego debajo del título */
+.sobre-nosotros h2::after{
+    content: "";
+    display: block;
+    width: 90px;
+    height: 5px;
+    margin: 1rem auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ffb703, #ff3d00);
+}
+
+/* ---------- TEXTO (tarjeta oscura) ---------- */
+.sobre-nosotros p{
+    width: min(90%, 900px);
+    margin: 0 auto 4.5rem;     /* aire antes del video */
+    padding: 2.2rem 2.8rem;
+
+    background: rgba(35, 12, 2, .9);
+    border-top: 4px solid #ff6a00;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.85;
+    letter-spacing: .3px;
+    text-align: center;
+    color: #fff3e6;
+}
+
+
+.sobre-nosotros figure{
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+.video-nosotros{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+
+    /* estado oculto: círculo de radio 0 en el centro */
+    clip-path: circle(0% at 50% 50%);
+}
+
+/* video que entra: el círculo se expande */
+.video-nosotros.activado{
+    z-index: 2;
+    clip-path: circle(75% at 50% 50%);
+    transition: clip-path 1.2s cubic-bezier(.77, 0, .18, 1);
+}
+
+/* video que sale: queda visible debajo, sin transición */
+.video-nosotros.saliendo{
+    z-index: 1;
+    clip-path: circle(75% at 50% 50%);
+    transition: none;
+}
+
+
+.sobre-nosotros figure{
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+/* ---------- VIDEOS (clip-path) ---------- */
+.video-nosotros{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    clip-path: circle(0% at 50% 50%);
+}
+
+.video-nosotros.activado{
+    z-index: 2;
+    clip-path: circle(80% at 50% 50%);
+    transition: clip-path 1.2s cubic-bezier(.77, 0, .18, 1);
+    animation: zoomLento 8s ease-out forwards;
+}
+
+.video-nosotros.saliendo{
+    z-index: 1;
+    clip-path: circle(80% at 50% 50%);
+    transition: none;
+}
+
+@keyframes zoomLento{
+    from{ transform: scale(1.12); }
+    to  { transform: scale(1); }
+}
+
+/* ---------- OVERLAY OSCURO + VIÑETA ---------- */
+.overlay-nosotros{
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, rgba(0,0,0,.15) 0%, rgba(0,0,0,.7) 100%),
+        linear-gradient(to top, rgba(0,0,0,.6), transparent 50%);
+}
+
+/* ---------- FRASE ---------- */
+.frase-video{
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 0 .35em;
+    padding: 0 8vw;
+    text-align: center;
+    pointer-events: none;
+
+    font-family: "Anton", sans-serif;
+    font-size: clamp(2.8rem, 8vw, 8rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: #fff;
+    text-shadow: 0 6px 30px rgba(0,0,0,.6);
+}
+
+/* máscara: el texto sube desde abajo de su propia línea */
+.palabra{
+    display: inline-block;
+    overflow: hidden;
+    padding: .08em .04em;
+}
+
+.palabra span{
+    display: inline-block;
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(115%) rotate(7deg) scale(1.1);
+    transform-origin: left bottom;
+    transition:
+        transform .9s cubic-bezier(.16, 1, .3, 1),
+        opacity .7s ease,
+        filter .9s ease;
+    transition-delay: calc(var(--i) * .16s + .5s);
+}
+
+/* palabra clave con color fuego */
+.palabra.fuego span{
+    background: linear-gradient(180deg, #ffe259 0%, #ff9a1f 45%, #ff3d00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: blur(14px) drop-shadow(0 0 18px rgba(255, 110, 0, .55));
+}
+
+/* entrada */
+.frase-video.visible .palabra span{
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) rotate(0) scale(1);
+}
+
+.frase-video.visible .palabra.fuego span{
+    filter: blur(0) drop-shadow(0 0 18px rgba(255, 110, 0, .55));
+}
+
+/* salida: suben y desaparecen */
+.frase-video.salida .palabra span{
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-115%) rotate(-5deg);
+    transition-delay: calc(var(--i) * .06s);
+    transition-duration: .6s;
+}
+
+/* ---------- CONTADOR + BARRAS ---------- */
+.contador-video{
+    position: absolute;
+    left: 50%;
+    bottom: 5vh;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .2em;
+    color: #fff;
+}
+
+.barras{
+    display: flex;
+    gap: 8px;
+}
+
+.barra{
+    width: clamp(36px, 7vw, 90px);
+    height: 3px;
+    background: rgba(255,255,255,.3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.barra i{
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ffb703, #ff3d00);
+}
+
+.barra.llena i{ width: 100%; }
+
+.barra.activa i{
+    animation: llenar var(--duracion) linear forwards;
+}
+
+@keyframes llenar{
+    from{ width: 0; }
+    to  { width: 100%; }
+}
+
+
+
+/* =====================================================
+   SECCIÓN UBICACIÓN
+   ===================================================== */
+
+@property --giro-ubi {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.ubicacion {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 6rem 1.5rem 3rem;
+    color: #fff8ef;
+}
+
+/* fondo: oscuro con resplandores de horno */
+.ubicacion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(255, 90, 32, .30), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(255, 183, 3, .20), transparent 45%),
+        linear-gradient(180deg, #181717 0%, #0f0a07 100%);
+}
+
+/* brasas que suben sin parar */
+.ubicacion::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 170, 60, .9) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 110, 35, .8) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255, 210, 120, .7) 0 1px, transparent 2px);
+    background-size: 220px 260px, 310px 340px, 170px 200px;
+    background-position: 0 0, 90px 120px, 40px 60px;
+    opacity: .55;
+    animation: brasas 18s linear infinite;
+}
+
+@keyframes brasas {
+    to {
+        background-position: 30px -260px, 60px -220px, 10px -200px;
+    }
+}
+
+/* ---------- LAYOUT ---------- */
+.contenedor-ubicacion {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3.5rem;
+    align-items: stretch;
+}
+
+.informacion-ubicacion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    justify-content: center;
+}
+
+/* ---------- TEXTOS ---------- */
+.subtitulo-ubicacion {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    padding: 8px 18px;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .3em;
+    color: #ffb703;
+    background: rgba(255, 183, 3, .08);
+    border: 1px solid rgba(255, 183, 3, .35);
+    border-radius: 50px;
+}
+
+.subtitulo-ubicacion::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff3d00;
+    box-shadow: 0 0 10px #ff3d00;
+    animation: latido-punto 1.6s ease-in-out infinite;
+}
+
+@keyframes latido-punto {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%      { transform: scale(1.6); opacity: .5; }
+}
+
+.titulo-ubicacion {
+    margin: 0;
+    font-family: "Anton", sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+
+    /* texto con fuego que se mueve */
+    background: linear-gradient(90deg, #fff1c9, #ffb703, #ff3d00, #ffb703, #fff1c9);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(255, 110, 35, .45));
+    animation: fuego-texto 5s linear infinite;
+}
+
+@keyframes fuego-texto {
+    to { background-position: -250% 0; }
+}
+
+.descripcion-ubicacion {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 248, 239, .8);
+}
+
+/* ---------- TARJETAS DE DATOS ---------- */
+.dato-ubicacion {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.1rem 1.4rem;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 220, 180, .14);
+    border-left: 4px solid #ed8738;
+    border-radius: 14px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .25);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.dato-ubicacion:hover {
+    transform: translateX(10px);
+    border-left-color: #ff3d00;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35),
+                0 0 26px rgba(255, 110, 35, .35);
+}
+
+.icono-ubicacion {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: #ffb703;
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    /* borde degradado que gira */
+    background:
+        linear-gradient(#1c120c, #1c120c) padding-box,
+        conic-gradient(from var(--giro-ubi), #ffb703, #ff3d00, #9b0109, #ff3d00, #ffb703) border-box;
+
+    animation: giro-ubi 4s linear infinite;
+    box-shadow: 0 0 18px rgba(255, 110, 35, .4);
+    transition: transform .4s ease, color .3s ease;
+}
+
+.dato-ubicacion:hover .icono-ubicacion {
+    transform: rotate(-12deg) scale(1.12);
+    color: #fff;
+}
+
+.texto-dato h3 {
+    margin: 0 0 .25rem;
+    font-size: 1.05rem;
+    letter-spacing: .5px;
+    color: #fff;
+}
+
+.texto-dato p {
+    margin: 0;
+    color: rgba(255, 248, 239, .75);
+    line-height: 1.5;
+}
+
+@keyframes giro-ubi {
+    to { --giro-ubi: 360deg; }
+}
+
+/* ---------- BOTÓN CÓMO LLEGAR ---------- */
+.btn-como-llegar {
+    position: relative;
+    overflow: hidden;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .9rem;
+    margin-top: .6rem;
+    padding: 16px 44px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    color: #fff8ef;
+    background: linear-gradient(135deg, #e96b32, #c94a24, #a83220);
+    border: 1px solid rgba(255, 220, 180, .6);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .3),
+                0 0 18px rgba(233, 107, 50, .35);
+    transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+}
+
+/* destello que cruza el botón todo el tiempo */
+.btn-como-llegar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg);
+    animation: destello-btn 3.2s ease-in-out infinite;
+}
+
+@keyframes destello-btn {
+    0%        { left: -80%; }
+    45%, 100% { left: 140%; }
+}
+
+.btn-como-llegar:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #ff914d, #e85b2a);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .35),
+                0 0 28px rgba(255, 110, 35, .7);
+}
+
+.btn-como-llegar:active {
+    transform: scale(.96);
+}
+
+.btn-como-llegar .fa-arrow-right {
+    transition: transform .3s ease;
+}
+
+.btn-como-llegar:hover .fa-arrow-right {
+    transform: translateX(6px);
+}
+
+/* ---------- MAPA ---------- */
+.mapa-ubicacion {
+    position: relative;
+    min-height: 480px;
+    padding: 4px;                 /* grosor del borde de fuego */
+    border-radius: 22px;
+    background: conic-gradient(
+        from var(--giro-ubi),
+        #ffb703, #ff3d00, #9b0109, #ff3d00, #ffb703
+    );
+    animation: giro-ubi 6s linear infinite,
+               pulso-mapa 3s ease-in-out infinite;
+}
+
+.mapa-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 472px;
+    border: 0;
+    border-radius: 18px;
+    filter: grayscale(.35) contrast(1.05) saturate(1.2) sepia(.15);
+    transition: filter .6s ease;
+}
+
+.mapa-ubicacion:hover .mapa-iframe {
+    filter: none;
+}
+
+@keyframes pulso-mapa {
+    0%, 100% {
+        box-shadow: 0 12px 35px rgba(0, 0, 0, .5),
+                    0 0 20px rgba(255, 140, 40, .35);
+    }
+    50% {
+        box-shadow: 0 16px 45px rgba(0, 0, 0, .55),
+                    0 0 45px rgba(255, 120, 30, .8),
+                    0 0 90px rgba(255, 61, 0, .35);
+    }
+}
+
+/* ---------- SEPARADOR INFERIOR ---------- */
+.separador-ubicacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 4.5rem auto 0;
+    max-width: 700px;
+}
+
+.separador-ubicacion span {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ed8738, transparent);
+}
+
+.separador-ubicacion i {
+    font-size: 2rem;
+    color: #ffb703;
+    text-shadow: 0 0 14px rgba(255, 140, 40, .9);
+    animation: flotar-pizza 3.5s ease-in-out infinite;
+}
+
+@keyframes flotar-pizza {
+    0%, 100% { transform: translateY(0)    rotate(-12deg); }
+    50%      { transform: translateY(-9px) rotate(12deg);  }
+}
+
+/* ---------- ENTRADA AL HACER SCROLL (Chrome/Edge) ---------- */
+@supports (animation-timeline: view()) {
+    .dato-ubicacion,
+    .separador-ubicacion {
+        animation: revelar linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes revelar {
+    from { opacity: 0; translate: -50px 0; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+
+
+/* =====================================================
+   FOOTER LA FOGATA
+   ===================================================== */
+
+@property --giro-foot {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.footer-fogata {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: 4.5rem;
+    color: #fff8ef;
+    font-family: "Cormorant Garamond", serif;
+    background:
+        radial-gradient(circle at 10% 0%, rgba(255, 90, 32, .22), transparent 45%),
+        radial-gradient(circle at 90% 100%, rgba(255, 183, 3, .14), transparent 45%),
+        linear-gradient(180deg, #1f1e1e 0%, #0f0a07 100%);
+}
+
+/* línea de fuego superior con destello que la recorre */
+.footer-fogata::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 2;
+    background: linear-gradient(
+        90deg,
+        #9b0109, #ff3d00, #ffb703, #ff3d00, #9b0109
+    );
+    background-size: 200% 100%;
+    box-shadow: 0 0 22px rgba(255, 110, 35, .9),
+                0 0 50px rgba(255, 61, 0, .5);
+    animation: linea-fuego 6s linear infinite;
+}
+
+/* brasas que suben */
+.footer-fogata::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255, 170, 60, .9) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 110, 35, .8) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255, 210, 120, .7) 0 1px, transparent 2px);
+    background-size: 240px 280px, 330px 360px, 180px 210px;
+    background-position: 0 0, 100px 130px, 50px 70px;
+    opacity: .45;
+    animation: brasas-footer 20s linear infinite;
+}
+
+@keyframes linea-fuego {
+    to { background-position: -200% 0; }
+}
+
+@keyframes brasas-footer {
+    to { background-position: 30px -280px, 70px -240px, 10px -210px; }
+}
+
+/* ---------- GRILLA ---------- */
+.footer-contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr .8fr 1.2fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+/* ---------- MARCA ---------- */
+.footer-logo {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    margin: 0;
+    font-family: "Bree Serif", serif;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff4e8;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, .4),
+                 0 0 12px rgba(255, 180, 80, .8);
+}
+
+.footer-logo::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -18px -28px;
+    border-radius: 50%;
+    filter: blur(20px);
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 220, 100, .9) 0%,
+        rgba(255, 110, 20, .8) 25%,
+        rgba(230, 45, 10, .6) 50%,
+        rgba(180, 20, 0, .25) 70%,
+        transparent 100%
+    );
+    animation: fuego-footer 3s ease-in-out infinite alternate;
+}
+
+@keyframes fuego-footer {
+    from { transform: scale(.9);  opacity: .75; }
+    to   { transform: scale(1.2); opacity: 1;   }
+}
+
+.footer-descripcion {
+    margin: 0;
+    max-width: 330px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255, 248, 239, .78);
+}
+
+/* ---------- REDES ---------- */
+.footer-redes {
+    display: flex;
+    gap: .9rem;
+    margin-top: .4rem;
+}
+
+.red-social {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: #ffb703;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background:
+        linear-gradient(#1c120c, #1c120c) padding-box,
+        conic-gradient(from var(--giro-foot), #ffb703, #ff3d00, #9b0109, #ff3d00, #ffb703) border-box;
+    animation: giro-foot 4s linear infinite;
+    box-shadow: 0 0 14px rgba(255, 110, 35, .35);
+    transition: transform .35s ease, color .3s ease, box-shadow .35s ease;
+}
+
+.red-social:hover {
+    transform: translateY(-6px) scale(1.12);
+    color: #fff;
+    box-shadow: 0 0 26px rgba(255, 110, 35, .9);
+}
+
+@keyframes giro-foot {
+    to { --giro-foot: 360deg; }
+}
+
+/* ---------- TÍTULOS DE COLUMNA ---------- */
+.footer-titulo {
+    position: relative;
+    margin: 0 0 .4rem;
+    padding-bottom: .8rem;
+    font-family: "Bree Serif", serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #fff4e8;
+    text-shadow: 0 0 12px rgba(255, 140, 40, .6);
+}
+
+.footer-titulo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ffb703, #ff3d00);
+    box-shadow: 0 0 10px rgba(255, 110, 35, .8);
+}
+
+/* ---------- LISTAS ---------- */
+.footer-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.footer-lista a {
+    position: relative;
+    display: inline-block;
+    font-size: 18px;
+    text-decoration: none;
+    color: rgba(255, 248, 239, .82);
+    transition: color .3s ease, transform .3s ease;
+}
+
+/* subrayado de fuego que crece */
+.footer-lista a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ffb703, #ff3d00);
+    transition: width .35s ease;
+}
+
+.footer-lista a:hover {
+    color: #ffb703;
+    transform: translateX(8px);
+}
+
+.footer-lista a:hover::after {
+    width: 100%;
+}
+
+/* datos de contacto */
+.footer-datos li {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    font-size: 17px;
+    line-height: 1.5;
+    color: rgba(255, 248, 239, .82);
+}
+
+.footer-datos i {
+    flex-shrink: 0;
+    width: 20px;
+    margin-top: 4px;
+    text-align: center;
+    color: #ffb703;
+    text-shadow: 0 0 10px rgba(255, 140, 40, .8);
+}
+
+/* ---------- LLAMADO A LA ACCIÓN ---------- */
+.footer-pedido p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(255, 248, 239, .78);
+}
+
+.footer-btn {
+    position: relative;
+    overflow: hidden;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    margin-top: .4rem;
+    padding: 14px 36px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    color: #fff8ef;
+    background: linear-gradient(135deg, #e96b32, #c94a24, #a83220);
+    border: 1px solid rgba(255, 220, 180, .6);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .3),
+                0 0 18px rgba(233, 107, 50, .35);
+    transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+}
+
+.footer-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent);
+    transform: skewX(-20deg);
+    animation: destello-footer 3.2s ease-in-out infinite;
+}
+
+@keyframes destello-footer {
+    0%        { left: -80%; }
+    45%, 100% { left: 140%; }
+}
+
+.footer-btn:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #ff914d, #e85b2a);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .35),
+                0 0 26px rgba(255, 110, 35, .7);
+}
+
+.footer-btn:active {
+    transform: scale(.96);
+}
+
+/* ---------- BARRA INFERIOR ---------- */
+.footer-inferior {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.6rem 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 220, 180, .15);
+}
+
+.footer-inferior p {
+    margin: 0;
+    font-size: 16px;
+    letter-spacing: .5px;
+    color: rgba(255, 248, 239, .6);
+}
+
+.footer-subir {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #fff8ef;
+    background: linear-gradient(135deg, #e96b32, #a83220);
+    border: 1px solid rgba(255, 220, 180, .6);
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(233, 107, 50, .5);
+    animation: rebote-subir 2.4s ease-in-out infinite;
+    transition: box-shadow .3s ease;
+}
+
+.footer-subir:hover {
+    box-shadow: 0 0 30px rgba(255, 110, 35, .95);
+}
+
+@keyframes rebote-subir {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+
+
+
+/* =====================================================================
+   =====================================================================
+   RESPONSIVE  (desktop → móvil)  |  enfoque "desktop-first" con max-width
+   Todo va al final del archivo para que pise a los estilos base.
+   Breakpoints: 1600+ · 1400 · 1200 · 1024 · 900 · 768 · 600 · 480 · 400 · 360 · 320
+   + landscape bajo, pantallas táctiles y reduced-motion
+   =====================================================================
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   PANTALLAS MUY GRANDES (2K / 4K / ultrawide)  ≥ 1600px
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+    .container-pizza h2 { font-size: 52px; }
+    .img-header-pizza { width: 115px; }
+
+    .ul a { font-size: 19px; }
+
+    .hero-section figure img { height: 85vh; }
+    .container-info-header h1 { font-size: 52px; }
+    .container-info-header p { font-size: 19px; width: 45%; }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img {
+        width: 340px;
+        height: 370px;
+    }
+
+    .contenedor-menu-info { max-width: 1700px; }
+
+    .contenedor-ubicacion,
+    .footer-contenedor,
+    .footer-inferior { max-width: 1400px; }
+}
+
+@media (min-width: 2200px) {
+    .container-pizza h2 { font-size: 60px; }
+    .container-info-header h1 { font-size: 62px; }
+    .container-info-header p { font-size: 22px; }
+    .ul a { font-size: 22px; }
+
+    .contenedor-ubicacion,
+    .footer-contenedor,
+    .footer-inferior { max-width: 1700px; }
+}
+
+
+/* ---------------------------------------------------------------------
+   LAPTOP / ESCRITORIO CHICO  ≤ 1400px
+   --------------------------------------------------------------------- */
+@media (max-width: 1400px) {
+    .container-info-header p { width: 55%; }
+}
+
+
+/* ---------------------------------------------------------------------
+   LAPTOP CHICA  ≤ 1200px
+   --------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .container-pizza h2 { font-size: 40px; }
+    .img-header-pizza { width: 90px; }
+
+    .container-info-header h1 { font-size: 38px; }
+    .container-info-header p { width: 60%; }
+
+    /* popups */
+    .container-info-comida,
+    .container-info-bebidas { width: 65%; }
+
+    .contenedor-ubicacion { gap: 2.5rem; }
+
+    .footer-contenedor { gap: 2.2rem; }
+}
+
+
+/* ---------------------------------------------------------------------
+   TABLET HORIZONTAL / NETBOOK  ≤ 1024px
+   --------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .container-pizza h2 { font-size: 36px; }
+    .img-header-pizza { width: 80px; }
+
+    /* nav */
+    .ul {
+        padding-left: 1.5rem;
+        top: 60px;
+    }
+    .ul a { font-size: 16px; }
+
+    /* hero compacto: imagen y texto comparten celda; la sección mide lo
+       que mide el contenido (mínimo 60vh) y el texto queda centrado */
+    .hero-section {
+        display: grid;
+        padding: 1rem 0 2rem;
+    }
+    .hero-section figure {
+        grid-area: 1 / 1;
+        min-height: 60vh;
+    }
+    .hero-section figure img {
+        height: 100%;
+        min-height: 0;
+    }
+    .container-info-header {
+        grid-area: 1 / 1;
+        position: relative;
+        inset: auto;
+        align-self: center;
+        margin-bottom: 0;
+        padding: 2rem;
+        gap: 1.5rem;
+        z-index: 1;
+    }
+    .container-info-header h1 { font-size: 34px; }
+    .container-info-header p {
+        width: 70%;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+    .container-info-header button { padding: 12px 60px; }
+
+    /* sliders */
+    .nuestro-menu { font-size: 30px; }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 270px;
+        height: 300px;
+    }
+
+    .eleji-tu-comida,
+    .menu-bebidas h2 { font-size: 34px; }
+
+    .video-menu { height: 45vh; }
+
+    /* popups */
+    .container-info-comida,
+    .container-info-bebidas { width: 75%; }
+
+    /* sobre nosotros */
+    .sobre-nosotros p { padding: 2rem 2.2rem; }
+
+    /* footer (se mantiene lo que ya tenías) */
+    .footer-contenedor {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   TABLET VERTICAL  ≤ 900px
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    /* ubicación (se mantiene lo que ya tenías) */
+    .contenedor-ubicacion {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .mapa-ubicacion,
+    .mapa-iframe {
+        min-height: 360px;
+    }
+
+    .btn-como-llegar {
+        align-self: stretch;
+        justify-content: center;
+    }
+
+    .ubicacion { padding: 5rem 1.25rem 2.5rem; }
+
+    /* hero */
+    .container-info-header p { width: 80%; }
+
+    /* popups */
+    .container-info-comida,
+    .container-info-bebidas { width: 80%; }
+
+    /* sobre nosotros */
+    .sobre-nosotros { padding-top: 3rem; }
+    .sobre-nosotros figure { height: 85vh; }
+
+    .frase-video { padding: 0 6vw; }
+} 
+
+.sobre-nosotros h2{
+    color:#fff
+}
+
+
+/* ---------------------------------------------------------------------
+   TABLET CHICA / MÓVIL GRANDE HORIZONTAL  ≤ 768px
+   --------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    body { overflow-x: hidden; }
+
+    /* header */
+    .container-pizza {
+        width: 92%;
+        margin-left: 1rem;
+    }
+    .container-pizza h2 {
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+    .container-pizza h2::before { inset: -14px -20px; }
+    .img-header-pizza { width: 70px; }
+
+    /* menú hamburguesa y panel: ver bloque "MENÚ HAMBURGUESA" al final */
+
+    /* hero (la grilla compacta se define en ≤1024) */
+    .hero-section { padding: .5rem 0 1.5rem; }
+    .hero-section figure { min-height: 55vh; }
+    .container-info-header {
+        padding: 1.25rem;
+        gap: 1.2rem;
+    }
+    .container-info-header h1 { font-size: 30px; }
+    .container-info-header p {
+        width: 100%;
+        padding: 16px 18px;
+        font-size: 15.5px;
+        line-height: 1.65;
+    }
+    .container-info-header button {
+        padding: 12px 48px;
+        font-size: 16px;
+    }
+
+    /* sliders */
+    .nuestro-menu { font-size: 26px; }
+
+    .container-menu,
+    .container-menu-bebidas {
+        gap: 8px;
+        padding: 6px;
+        margin-top: 32px;
+    }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 240px;
+        height: 270px;
+    }
+
+    .container-menu figure,
+    .container-menu-bebidas figure { padding: 28px 0; }
+    .container-menu figure::after,
+    .container-menu-bebidas figure::after { inset: 28px 0; }
+
+    .eleji-tu-comida,
+    .menu-bebidas h2 {
+        font-size: 30px;
+        padding: .8rem;
+    }
+
+    .video-menu {
+        height: 40vh;
+        margin-top: 1.5rem;
+    }
+
+    /* popups: casi pantalla completa y tarjeta en columna */
+    .container-info-comida,
+    .container-info-bebidas {
+        width: 92%;
+        height: 85vh;
+    }
+
+    .overlay-flex-ventas {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .overlay-flex-ventas figure,
+    .container-info-bebidas .overlay-flex-ventas figure {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .overlay-flex-ventas img,
+    .container-info-bebidas .overlay-flex-ventas img {
+        width: 100%;
+        height: 260px;
+    }
+
+    .btn-quitar { right: 1rem; }
+
+    .overlay-h2 { font-size: 26px; }
+    .overlay-centrado button { padding: 10px 60px; }
+
+    /* sobre nosotros */
+    .sobre-nosotros h2 { margin-bottom: 2rem; }
+    .sobre-nosotros p {
+        width: 92%;
+        padding: 1.6rem 1.4rem;
+        margin-bottom: 3rem;
+        line-height: 1.7;
+        border-radius: 16px;
+    }
+    .sobre-nosotros figure { height: 75vh; }
+
+    .contador-video {
+        bottom: 4vh;
+        gap: 10px;
+        font-size: .78rem;
+    }
+
+    /* ubicación */
+    .ubicacion { padding: 4.5rem 1rem 2rem; }
+    .dato-ubicacion {
+        padding: 1rem 1.1rem;
+        gap: 1rem;
+    }
+    .dato-ubicacion:hover { transform: translateX(4px); }
+    .icono-ubicacion {
+        width: 52px;
+        height: 52px;
+    }
+    .separador-ubicacion { margin-top: 3rem; }
+
+    /* footer */
+    .footer-fogata { padding-top: 3.5rem; }
+    .footer-logo { font-size: 34px; }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVIL  ≤ 600px  (se mantiene lo que ya tenías en el footer)
+   --------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    .footer-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inferior {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* header */
+    .container-pizza h2 { font-size: 28px; }
+    .img-header-pizza { width: 60px; }
+
+    /* hero */
+    .container-info-header h1 { font-size: 26px; }
+    .container-info-header p {
+        font-size: 15px;
+        padding: 14px 16px;
+    }
+    .container-info-header button {
+        width: 100%;
+        padding: 12px 20px;
+    }
+
+    /* sliders */
+    .nuestro-menu { font-size: 24px; }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 210px;
+        height: 240px;
+    }
+
+    .eleji-tu-comida,
+    .menu-bebidas h2 { font-size: 27px; }
+
+    .slider-btn {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    /* popups */
+    .container-info-comida,
+    .container-info-bebidas {
+        width: 94%;
+        height: 88vh;
+    }
+    .overlay-flex-ventas img,
+    .container-info-bebidas .overlay-flex-ventas img { height: 230px; }
+    .overlay-centrado button { padding: 10px 40px; }
+
+    /* sobre nosotros */
+    .sobre-nosotros p { font-size: 1rem; }
+    .sobre-nosotros figure { height: 70vh; }
+    .frase-video { padding: 0 5vw; }
+
+    /* ubicación */
+    .subtitulo-ubicacion {
+        font-size: .75rem;
+        letter-spacing: .2em;
+    }
+    .descripcion-ubicacion { font-size: 1rem; }
+    .mapa-ubicacion,
+    .mapa-iframe { min-height: 320px; }
+    .btn-como-llegar {
+        padding: 14px 24px;
+        font-size: 16px;
+    }
+
+    /* footer */
+    .footer-contenedor { gap: 2rem; }
+    .footer-descripcion { max-width: 100%; }
+    .footer-redes { justify-content: center; }
+    .footer-col { align-items: flex-start; }
+    .footer-btn { align-self: stretch; justify-content: center; }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVIL  ≤ 480px
+   --------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .container-pizza {
+        width: 94%;
+        margin-left: .75rem;
+    }
+    .container-pizza h2 { font-size: 26px; }
+    .img-header-pizza { width: 54px; }
+
+    .container-info-header {
+        padding: 1rem;
+    }
+    .container-info-header h1 { font-size: 24px; }
+    .container-info-header p {
+        font-size: 14.5px;
+        line-height: 1.6;
+    }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 190px;
+        height: 220px;
+    }
+
+    .contenedor-menu-info { width: 94%; }
+    .eleji-tu-comida,
+    .menu-bebidas h2 { font-size: 24px; }
+
+    .video-menu { height: 34vh; }
+
+    .overlay-h2 { font-size: 23px; }
+    .overlay-flex-ventas img,
+    .container-info-bebidas .overlay-flex-ventas img { height: 210px; }
+
+    .sobre-nosotros { padding-top: 2.5rem; }
+    .sobre-nosotros p {
+        padding: 1.3rem 1.1rem;
+        font-size: .95rem;
+    }
+    .sobre-nosotros figure { height: 65vh; }
+
+    .contador-video { font-size: .72rem; }
+
+    .dato-ubicacion {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .footer-logo { font-size: 30px; }
+    .footer-titulo { font-size: 20px; }
+    .footer-lista a,
+    .footer-datos li,
+    .footer-pedido p,
+    .footer-descripcion { font-size: 16px; }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVIL CHICO  ≤ 400px  (iPhone SE / Galaxy S chicos)
+   --------------------------------------------------------------------- */
+@media (max-width: 400px) {
+    .container-pizza h2 { font-size: 24px; }
+    .img-header-pizza { width: 48px; }
+
+    .container-info-header h1 { font-size: 22px; }
+    .container-info-header p { font-size: 14px; }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 170px;
+        height: 200px;
+    }
+
+    .nuestro-menu { font-size: 22px; }
+
+    .eleji-tu-comida,
+    .menu-bebidas h2 { font-size: 22px; }
+
+    .overlay-flex-ventas figure,
+    .container-info-bebidas .overlay-flex-ventas figure { max-width: 280px; }
+
+    .barra { width: 28px; }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVIL MUY CHICO  ≤ 360px
+   --------------------------------------------------------------------- */
+@media (max-width: 360px) {
+    .container-pizza h2 {
+        font-size: 22px;
+        letter-spacing: .5px;
+    }
+    .img-header-pizza { width: 44px; }
+
+    .container-info-header h1 { font-size: 21px; }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 155px;
+        height: 185px;
+    }
+
+    .slider-btn {
+        width: 26px;
+        height: 26px;
+    }
+
+    .container-info-comida,
+    .container-info-bebidas {
+        width: 96%;
+        height: 90vh;
+    }
+
+    .footer-logo { font-size: 27px; }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVIL MÍNIMO  ≤ 320px  (Galaxy Fold cerrado, iPhone 5/SE 1ª gen)
+   --------------------------------------------------------------------- */
+@media (max-width: 320px) {
+    .container-pizza h2 { font-size: 20px; }
+    .img-header-pizza { width: 40px; }
+
+    .container-info-header h1 { font-size: 19px; }
+    .container-info-header p { font-size: 13.5px; }
+    .container-info-header button {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .menu img,
+    .menu-bebidas img {
+        width: 140px;
+        height: 170px;
+    }
+
+    .eleji-tu-comida,
+    .menu-bebidas h2 { font-size: 20px; }
+
+    .overlay-flex-ventas figure,
+    .container-info-bebidas .overlay-flex-ventas figure { max-width: 250px; }
+    .overlay-flex-ventas img,
+    .container-info-bebidas .overlay-flex-ventas img { height: 190px; }
+
+    .sobre-nosotros p { font-size: .9rem; }
+
+    .btn-como-llegar,
+    .footer-btn {
+        font-size: 14px;
+        padding: 12px 16px;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   CELULAR / TABLET EN HORIZONTAL (poca altura)
+   --------------------------------------------------------------------- */
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero-section figure img {
+        height: 100vh;
+        min-height: 0;
+    }
+
+    .container-info-header {
+        gap: .8rem;
+    }
+    .container-info-header h1 { font-size: 24px; }
+    .container-info-header p {
+        width: 70%;
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+    .container-info-header button { padding: 8px 40px; }
+
+    .container-info-comida,
+    .container-info-bebidas {
+        width: 85%;
+        height: 92vh;
+    }
+
+    .overlay-flex-ventas { flex-direction: row; }
+    .overlay-flex-ventas figure,
+    .container-info-bebidas .overlay-flex-ventas figure {
+        width: 200px;
+        max-width: 200px;
+    }
+    .overlay-flex-ventas img,
+    .container-info-bebidas .overlay-flex-ventas img {
+        width: 200px;
+        height: 180px;
+    }
+
+    .sobre-nosotros figure { height: 100vh; }
+    .frase-video { font-size: clamp(1.8rem, 6vw, 3.5rem); }
+    .contador-video { bottom: 3vh; }
+
+    .video-menu { height: 70vh; }
+}
+
+
+/* ---------------------------------------------------------------------
+   DISPOSITIVOS TÁCTILES (sin hover real)
+   --------------------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) {
+    .dato-ubicacion:hover,
+    .footer-lista a:hover { transform: none; }
+
+    .container-menu figure img:hover,
+    .container-menu-bebidas figure img:hover { scale: 1; }
+
+    .slider-btn {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .btn-quitar {
+        width: 34px;
+        height: 34px;
+        opacity: 1;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   IMPRESIÓN
+   --------------------------------------------------------------------- */
+@media print {
+    .ul,
+    .footer-subir,
+    .container-info-comida,
+    .container-info-bebidas,
+    .video-menu,
+    .video-nosotros,
+    .mapa-ubicacion { display: none !important; }
+
+    body {
+        height: auto;
+        background: #fff;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   ACCESIBILIDAD: sin animaciones si el sistema lo pide
+   (unifica los 3 bloques reduced-motion que había antes)
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .container-menu figure img,
+    .container-menu-bebidas figure img,
+    .container-menu figure::after,
+    .container-menu-bebidas figure::after,
+    .ubicacion::after,
+    .subtitulo-ubicacion::before,
+    .titulo-ubicacion,
+    .icono-ubicacion,
+    .btn-como-llegar::after,
+    .mapa-ubicacion,
+    .separador-ubicacion i,
+    .footer-fogata::before,
+    .footer-fogata::after,
+    .footer-logo::before,
+    .red-social,
+    .footer-btn::after,
+    .footer-subir,
+    .hamburguesa {
+        animation: none;
+    }
+
+    nav .ul,
+    .hamburguesa span {
+        transition: none;
+    }
+}
+
+
+/* =====================================================================
+   MENÚ HAMBURGUESA (móvil ≤ 768px)
+   En escritorio el menú sigue horizontal y fijo arriba.
+   "nav .ul" pisa a ".ul" gracias a su mayor especificidad.
+   Necesita el JS de menu-hamburguesa.js
+   ===================================================================== */
+
+@media (max-width: 768px) {
+
+    /* ---------- BOTÓN HAMBURGUESA ---------- */
+    .hamburguesa {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1001;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        border-radius: 50%;
+        background:
+            linear-gradient(#1c120c, #1c120c) padding-box,
+            conic-gradient(from var(--giro-foot), #ffb703, #ff3d00, #9b0109, #ff3d00, #ffb703) border-box;
+        animation: giro-foot 4s linear infinite;
+        box-shadow: 0 0 16px rgba(255, 110, 35, .55);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburguesa span {
+        display: block;
+        width: 22px;
+        height: 3px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #ffb703, #ff3d00);
+        transition: transform .35s ease, opacity .25s ease;
+    }
+
+    /* animación a "X" */
+    .hamburguesa.abierto span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburguesa.abierto span:nth-child(2) { opacity: 0; }
+    .hamburguesa.abierto span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    /* ---------- PANEL VERTICAL ---------- */
+    /* "nav .ul" tiene más especificidad que ".ul": pisa todos los
+       ajustes anteriores del menú sin tener que borrarlos */
+    nav .ul {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: auto;
+        z-index: 1000;
+
+        width: min(80%, 320px);
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 6rem 2rem 2rem;
+
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: .4rem;
+
+        background:
+            radial-gradient(circle at 15% 0%, rgba(255, 90, 32, .28), transparent 55%),
+            radial-gradient(circle at 90% 100%, rgba(255, 183, 3, .18), transparent 55%),
+            linear-gradient(180deg, #1f1e1e 0%, #0f0a07 100%);
+        border-left: 3px solid #ff6a00;
+        box-shadow: -12px 0 40px rgba(0, 0, 0, .65),
+                    0 0 40px rgba(255, 110, 35, .25);
+
+        /* cerrado: fuera de pantalla */
+        transform: translateX(105%);
+        visibility: hidden;
+        transition: transform .45s cubic-bezier(.77, 0, .18, 1),
+                    visibility 0s linear .45s;
+    }
+
+    nav .ul.abierto {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform .45s cubic-bezier(.77, 0, .18, 1),
+                    visibility 0s;
+    }
+
+    nav .ul li {
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 220, 180, .12);
+    }
+
+    nav .ul a {
+        display: block;
+        padding: 1rem .2rem;
+        font-size: 22px;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(255, 140, 40, .6);
+        transition: color .3s ease, transform .3s ease;
+    }
+
+    /* sin el halo borroso de escritorio dentro del panel */
+    nav .ul a::before {
+        display: none;
+    }
+
+    nav .ul a:hover,
+    nav .ul a:focus-visible {
+        color: #ffb703;
+        transform: translateX(8px);
+    }
+
+    /* oscurece el resto de la página cuando el menú está abierto */
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(0, 0, 0, .55);
+        backdrop-filter: blur(3px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .35s ease;
+    }
+
+    body.menu-abierto::after {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* el panel aparece también en celular horizontal (poca altura) */
+@media (max-width: 768px) and (max-height: 520px) {
+    nav .ul {
+        padding-top: 4.5rem;
+        justify-content: flex-start;
+        overflow-y: auto;
+    }
+
+    nav .ul a {
+        padding: .6rem .2rem;
+        font-size: 19px;
+    }
+}
